@@ -9,6 +9,7 @@
   "description": "A tool to help you make your tournament more atomspheric!",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.4.2",
   "devDependencies": {
     "concurrently": "^4.1.0",
     "wait-on": "^3.2.0"
