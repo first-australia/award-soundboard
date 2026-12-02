@@ -193,6 +193,9 @@ importers:
       reactstrap:
         specifier: ^8.0.0
         version: 8.10.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      soundmanager2:
+        specifier: ^2.97.20170602
+        version: 2.97.20170602
       typescript:
         specifier: ^3.4.5
         version: 3.9.10
