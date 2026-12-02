@@ -24,6 +24,7 @@
     "react-scripts": "2.1.8",
     "react-sound": "^1.2.0",
     "reactstrap": "^8.0.0",
+    "soundmanager2": "^2.97.20170602",
     "typescript": "^3.4.5"
   },
   "scripts": {
