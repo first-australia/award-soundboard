@@ -7,7 +7,7 @@
     "email": "fred@firstaustralia.org"
   },
   "description": "A tool to help you make your tournament more atomspheric!",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "devDependencies": {
     "concurrently": "^4.1.0",
