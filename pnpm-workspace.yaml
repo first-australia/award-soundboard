@@ -1,0 +1,11 @@
+# Pnpm settings for this repo
+
+# pnpm blocks dependency lifecycle scripts unless they are explicitly allowed,
+# and fails the install if a dependency with a script is not listed here.
+allowBuilds:
+  # Its postinstall only prints a funding banner.
+  core-js: false
+  # macOS-only native file watcher (fsevents@1, via react-scripts 2). It does
+  # not compile on current Node.js, and its consumers (chokidar, jest) fall
+  # back to fs.watch when it is unavailable.
+  fsevents: false
