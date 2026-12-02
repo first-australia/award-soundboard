@@ -7,11 +7,11 @@
     "email": "fred@firstaustralia.org"
   },
   "description": "A tool to help you make your tournament more atomspheric!",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
-  "devDependencies": {
-    "concurrently": "^4.1.0",
-    "wait-on": "^3.2.0"
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">22"
   },
   "dependencies": {
     "bootstrap": "^4.3.1",
@@ -23,18 +23,24 @@
     "react-scripts": "2.1.8",
     "react-sound": "^1.2.0",
     "reactstrap": "^8.0.0",
+    "soundmanager2": "^2.97.20170602",
     "typescript": "^3.4.5"
+  },
+   "devDependencies": {
+    "concurrently": "^4.1.0",
+    "wait-on": "^3.2.0",
+    "@types/node": "^22"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
+    "predeploy": "pnpm build",
     "deploy": "gh-pages -d build",
-    "electron-dev": "concurrently \"BROWSER=none yarn start\" \"wait-on http://localhost:3000 && electron .\"",
-    "electron-dev-win": "concurrently \"set BROWSER=none && yarn start\" \"wait-on http://localhost:3000 && electron .\"",
-    "preelectron-pack": "yarn build",
+    "electron-dev": "concurrently \"BROWSER=none pnpm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron-dev-win": "concurrently \"set BROWSER=none && pnpm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "preelectron-pack": "pnpm build",
     "electron-pack": "build -wl"
   },
   "eslintConfig": {
