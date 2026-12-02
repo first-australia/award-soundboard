@@ -10,9 +10,8 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.4.2",
-  "devDependencies": {
-    "concurrently": "^4.1.0",
-    "wait-on": "^3.2.0"
+  "engines": {
+    "node": ">22"
   },
   "dependencies": {
     "bootstrap": "^4.3.1",
@@ -26,6 +25,11 @@
     "reactstrap": "^8.0.0",
     "soundmanager2": "^2.97.20170602",
     "typescript": "^3.4.5"
+  },
+   "devDependencies": {
+    "concurrently": "^4.1.0",
+    "wait-on": "^3.2.0",
+    "@types/node": "^22"
   },
   "scripts": {
     "start": "react-scripts start",
