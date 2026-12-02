@@ -32,11 +32,11 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
+    "predeploy": "pnpm build",
     "deploy": "gh-pages -d build",
-    "electron-dev": "concurrently \"BROWSER=none yarn start\" \"wait-on http://localhost:3000 && electron .\"",
-    "electron-dev-win": "concurrently \"set BROWSER=none && yarn start\" \"wait-on http://localhost:3000 && electron .\"",
-    "preelectron-pack": "yarn build",
+    "electron-dev": "concurrently \"BROWSER=none pnpm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron-dev-win": "concurrently \"set BROWSER=none && pnpm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "preelectron-pack": "pnpm build",
     "electron-pack": "build -wl"
   },
   "eslintConfig": {
