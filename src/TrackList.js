@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import songs from "./songs.json";
 import "./App.css";
-import Track from "./Track.js";
+import Track from "./Track";
 import { Container, Table, Nav, Navbar, NavItem, NavLink } from "reactstrap";
 
 export default class TrackList extends Component {

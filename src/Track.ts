@@ -4,8 +4,33 @@ import './App.css';
 import {Button} from 'reactstrap';
 import {soundManager} from 'soundmanager2';
 
-export default class Track extends Component {
-    constructor(props) {
+export interface Song {
+    title: string;
+    artist: string;
+    path: string;
+    runtime: number;
+    copyright: boolean;
+}
+
+interface TrackProps {
+    track: Song;
+    selectable: boolean;
+    onSelect: () => void;
+}
+
+interface TrackState {
+    runtime: number;
+    selected: boolean;
+    playing: boolean;
+    played: boolean;
+    disabled: boolean;
+    volume: number;
+}
+
+export default class Track extends Component<TrackProps, TrackState> {
+    changingVolume: boolean;
+
+    constructor(props: TrackProps) {
         super(props);
         this.state = {
             runtime: this.props.track.runtime,
@@ -34,7 +59,7 @@ export default class Track extends Component {
     componentDidMount() {
     }
 
-    click(evt) {
+    click(evt: React.MouseEvent) {
         // Should check if anything else is selected.
         if (!this.props.selectable || this.state.disabled) return;
         console.log(this.props.track);
@@ -76,8 +101,9 @@ export default class Track extends Component {
         this.props.onSelect();
     }
 
-    updateRuntime(evt) {
-        let secsLeft = (evt.duration - evt.position) / 1000;
+    updateRuntime(evt: soundmanager.SMSound) {
+        // duration is null until it is known; treat it as 0, as plain JS did.
+        let secsLeft = ((evt.duration || 0) - evt.position) / 1000;
         if (secsLeft < 2) this.decVolume();
         this.setState({runtime: Math.round(secsLeft)});
     }
