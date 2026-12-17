@@ -1,11 +1,29 @@
 import React, { Component } from "react";
-import songs from "./songs.json";
+import songData from "./songs.json";
 import "./App.css";
-import Track from "./Track.js";
+import Track, { Song } from "./Track";
 import { Container, Table, Nav, Navbar, NavItem, NavLink } from "reactstrap";
 
-export default class TrackList extends Component {
-  constructor(props) {
+/** A category heading shown between groups of songs. */
+interface Header {
+  header: string;
+}
+
+type Row = Song | Header;
+
+type Tab = "cat" | "title" | "artist" | "royaltyfree";
+
+interface TrackListState {
+  selected: string;
+  tab: Tab;
+}
+
+const songs: Row[] = songData;
+
+const isSong = (row: Row): row is Song => !("header" in row);
+
+export default class TrackList extends Component<{}, TrackListState> {
+  constructor(props: {}) {
     super(props);
     this.state = {
       selected: "",
@@ -15,18 +33,18 @@ export default class TrackList extends Component {
     this.getRow = this.getRow.bind(this);
   }
 
-  pickTab(x) {
+  pickTab(x: Tab) {
     this.setState({ tab: x });
   }
 
-  select(idx) {
+  select(idx: string) {
     let val = this.state.selected === idx ? "" : idx;
     console.log(this.state.selected);
     this.setState({ selected: val });
   }
 
-  getRow(x, idx) {
-    if (x.header) {
+  getRow(x: Row, idx: number) {
+    if ("header" in x) {
       let cn = "header";
       if (x.header.startsWith("Judges")) cn += " judge";
       else if (x.header.startsWith("Robot D")) cn += " design";
@@ -36,7 +54,7 @@ export default class TrackList extends Component {
       else if (x.header.startsWith("Champions")) cn += " champ";
       return (
         <tr className={cn} key={songs.indexOf(x)}>
-          <td colSpan="3">{x.header}</td>
+          <td colSpan={3}>{x.header}</td>
         </tr>
       );
     } else {
@@ -53,26 +71,26 @@ export default class TrackList extends Component {
     }
   }
 
-  sortString(a, b) {
+  sortString(a: string, b: string) {
     if (a < b) return -1;
     if (a > b) return 1;
     return 0;
   }
 
   render() {
-    let lst = songs;
+    let lst: Row[] = songs;
     if (this.state.tab === "title")
       lst = songs
-        .filter((x) => !x.header)
+        .filter(isSong)
         .filter((x) => x.copyright)
         .sort((a, b) => this.sortString(a.title, b.title));
     else if (this.state.tab === "artist")
       lst = songs
-        .filter((x) => !x.header)
+        .filter(isSong)
         .filter((x) => x.copyright)
         .sort((a, b) => this.sortString(a.artist, b.artist));
     else if (this.state.tab === "royaltyfree")
-      lst = songs.filter((x) => !x.header).filter((x) => !x.copyright);
+      lst = songs.filter(isSong).filter((x) => !x.copyright);
 
     return (
       <Container>

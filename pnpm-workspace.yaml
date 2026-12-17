@@ -1,0 +1,8 @@
+# Pnpm settings for this repo
+
+# pnpm blocks dependency lifecycle scripts unless they are explicitly allowed,
+# and fails the install if a dependency with a script is not listed here.
+allowBuilds:
+  # macOS-only file watcher used by Vite. It ships a prebuilt binary, so
+  # nothing needs to be compiled during install.
+  fsevents: false
