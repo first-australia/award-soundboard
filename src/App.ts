@@ -6,8 +6,13 @@ import { Container, Row, Col } from "reactstrap";
 // // import Package from "./package.alias.json";
 // import Tooltip from "react-tooltip-lite";
 
-class App extends Component {
-  constructor(props) {
+interface AppState {
+  pdf: boolean;
+  tooltipOpen: boolean;
+}
+
+class App extends Component<{}, AppState> {
+  constructor(props: {}) {
     super(props);
     this.state = {
       pdf: false,
@@ -17,7 +22,7 @@ class App extends Component {
     this.toggle = this.toggle.bind(this);
   }
 
-  handleUpload(success) {
+  handleUpload(success: boolean) {
     this.setState({ pdf: success });
   }
 
