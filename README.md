@@ -6,7 +6,7 @@ app.
 
 ## Getting Started
 
-This project uses [pnpm](https://pnpm.io) 12.4.2, pinned in the `packageManager` field of `package.json`, and Node.js 22.22 or newer (see `engines` in `package.json`).
+This project uses [pnpm](https://pnpm.io) 12.4.2, pinned in the `packageManager` field of `package.json`, and Node.js 26 or newer (see `engines` in `package.json`).
 
 1. Enable Corepack so the pinned pnpm version is used automatically. Corepack ships with Node.js up to v24; on newer versions, install it first with `npm install -g corepack`.
 

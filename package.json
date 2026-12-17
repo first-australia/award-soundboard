@@ -10,7 +10,7 @@
   "private": true,
   "packageManager": "pnpm@12.4.2",
   "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+    "node": ">=26"
   },
   "dependencies": {
     "bootstrap": "^4.3.1",
@@ -24,7 +24,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "@types/react": "^16.14.71",
     "@types/react-dom": "^16.9.25",
     "@types/soundmanager2": "^2.97.7",
