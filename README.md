@@ -1,8 +1,12 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Award Soundboard
+
+A soundboard for FIRST tournament award ceremonies, built with React,
+TypeScript and [Vite](https://vite.dev). It can also run as an Electron desktop
+app.
 
 ## Getting Started
 
-This project uses [pnpm](https://pnpm.io) 12.4.2, pinned in the `packageManager` field of `package.json`.
+This project uses [pnpm](https://pnpm.io) 12.4.2, pinned in the `packageManager` field of `package.json`, and Node.js 22.22 or newer (see `engines` in `package.json`).
 
 1. Enable Corepack so the pinned pnpm version is used automatically. Corepack ships with Node.js up to v24; on newer versions, install it first with `npm install -g corepack`.
 
@@ -24,71 +28,35 @@ In the project directory, you can run:
 
 ### `pnpm start`
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+Starts the development server at [http://localhost:3000](http://localhost:3000) and opens it in your browser (set `BROWSER=none` to skip that).<br>
+The page updates as you edit. Type errors are not reported here; use `pnpm typecheck` or `pnpm build`.
 
 ### `pnpm test`
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the tests with [Vitest](https://vitest.dev): in watch mode when run interactively, once in CI.<br>
+To run only some test files, pass a filter: `pnpm test App`.
 
 ### `pnpm typecheck`
 
 Type-checks the project with the TypeScript compiler.<br>
-`pnpm start` and `pnpm build` report type errors too, but `pnpm test` does not: Jest strips the types without checking them.
+`pnpm build` does this too, but `pnpm start` and `pnpm test` do not: they strip the types without checking them.
 
-### `pnpm run build`
+### `pnpm build`
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Type-checks the project, then builds the app for production into the `build` folder.<br>
+Asset paths are relative, so the build works from any sub-path (such as GitHub Pages) and inside the Electron app.
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+### `pnpm preview`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Serves the production build at [http://localhost:4173](http://localhost:4173).<br>
+Use this instead of opening `build/index.html` directly: browsers block the app's JavaScript modules on `file://` URLs.
 
-### `pnpm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
+## Deployment
 
 `pnpm run deploy` builds the app and publishes the `build` folder to GitHub Pages.
 Note that `pnpm deploy` (without `run`) is a built-in pnpm command and will not run this script.
 
-For other hosting options, see https://facebook.github.io/create-react-app/docs/deployment
+## Electron
 
-### `pnpm build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+`pnpm electron-dev` (or `pnpm electron-dev-win` on Windows) opens the app in Electron against the development server, and `pnpm electron-pack` packages it from the `build` folder.
+These scripts need `electron`, `electron-is-dev` and `electron-builder`, which are not yet dependencies of this project.This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
