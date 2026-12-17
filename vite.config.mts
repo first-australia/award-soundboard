@@ -3,15 +3,15 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
-  // Emit relative asset URLs, so the build works from any sub-path (GitHub
-  // Pages) and from the file system (the Electron app loads build/index.html).
+  // Emit relative asset URLs, so the build works from any sub-path such as
+  // a GitHub Pages project site.
   base: "./",
   build: {
-    // public/electron.js, gh-pages and electron-builder all expect build/.
+    // `pnpm run deploy` publishes build/ to GitHub Pages.
     outDir: "build",
   },
   server: {
-    // The electron-dev scripts wait for the dev server on this port.
+    // The port react-scripts used; Vite moves to the next free one if taken.
     port: 3000,
     strictPort: true,
     // Open a browser on start, as react-scripts did; BROWSER=none skips it.

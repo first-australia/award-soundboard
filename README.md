@@ -1,8 +1,7 @@
 # Award Soundboard
 
 A soundboard for FIRST tournament award ceremonies, built with React,
-TypeScript and [Vite](https://vite.dev). It can also run as an Electron desktop
-app.
+TypeScript and [Vite](https://vite.dev).
 
 ## Getting Started
 
@@ -44,7 +43,7 @@ Type-checks the project with the TypeScript compiler.<br>
 ### `pnpm build`
 
 Type-checks the project, then builds the app for production into the `build` folder.<br>
-Asset paths are relative, so the build works from any sub-path (such as GitHub Pages) and inside the Electron app.
+Asset paths are relative, so the build works from any sub-path, such as GitHub Pages.
 
 ### `pnpm preview`
 
@@ -55,8 +54,3 @@ Use this instead of opening `build/index.html` directly: browsers block the app'
 
 `pnpm run deploy` builds the app and publishes the `build` folder to GitHub Pages.
 Note that `pnpm deploy` (without `run`) is a built-in pnpm command and will not run this script.
-
-## Electron
-
-`pnpm electron-dev` (or `pnpm electron-dev-win` on Windows) opens the app in Electron against the development server, and `pnpm electron-pack` packages it from the `build` folder.
-These scripts need `electron`, `electron-is-dev` and `electron-builder`, which are not yet dependencies of this project.This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

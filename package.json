@@ -1,6 +1,5 @@
 {
   "name": "Award-Soundboard",
-  "main": "public/electron.js",
   "author": {
     "name": "Fred Westling",
     "email": "fred@firstaustralia.org"
@@ -29,11 +28,9 @@
     "@types/react-dom": "^16.9.25",
     "@types/soundmanager2": "^2.97.7",
     "@vitejs/plugin-react": "^6.3.0",
-    "concurrently": "^4.1.0",
     "jsdom": "^31.0.1",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2",
-    "wait-on": "^3.2.0"
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "vite",
@@ -42,35 +39,6 @@
     "test": "vitest",
     "typecheck": "tsc",
     "predeploy": "pnpm build",
-    "deploy": "gh-pages -d build",
-    "electron-dev": "concurrently \"BROWSER=none pnpm start\" \"wait-on http://localhost:3000 && electron .\"",
-    "electron-dev-win": "concurrently \"set BROWSER=none && pnpm start\" \"wait-on http://localhost:3000 && electron .\"",
-    "preelectron-pack": "pnpm build",
-    "electron-pack": "build -wl"
-  },
-  "build": {
-    "appId": "com.fwestling.electron-first",
-    "asar": true,
-    "files": [
-      "build/**/*",
-      "node_modules/**/*"
-    ],
-    "directories": {
-      "buildResources": "assets"
-    },
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "icon": "build/icon.icns"
-    },
-    "win": {
-      "target": [
-        "NSIS",
-        "portable"
-      ],
-      "icon": "build/icon.ico"
-    }
+    "deploy": "gh-pages -d build"
   }
 }
