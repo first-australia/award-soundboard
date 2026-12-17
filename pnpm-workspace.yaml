@@ -5,7 +5,6 @@
 allowBuilds:
   # Its postinstall only prints a funding banner.
   core-js: false
-  # macOS-only native file watcher (fsevents@1, via react-scripts 2). It does
-  # not compile on current Node.js, and its consumers (chokidar, jest) fall
-  # back to fs.watch when it is unavailable.
+  # macOS-only file watcher used by Vite. It ships a prebuilt binary, so
+  # nothing needs to be compiled during install.
   fsevents: false
